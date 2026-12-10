@@ -1,56 +1,51 @@
 # METADATA, Android.bp 작성 가이드
 
-`Android.bp`가 있는 동일한 경로에 `METADATA` 파일을 작성한다.
+패키지 루트에 `METADATA` 파일을 작성한다. 모듈의 `Android.bp`와 같은 경로인 경우가 많다.
 
 ## METADATA
 
 ```
+name: "example"
+
 third_party {
   url {
     type: GIT
-    value: "ssh://sample.fosslight.com/review/platform/vendor/lge/packages/apps/example"
+    value: "https://sample.fosslight.com/review/platform/vendor/lge/packages/apps/example"
   }
-  version: "1.0"
+  version: "v1.0"
   license_type: RESTRICTED
-}
-sbom_custom {
-  supplier: "Organization: Some Company (OPTIONAL EMAIL)"
-  author: "Person: Your Name (your.name@sample.fosslight.com)"
-  prohibit_icts: "Yes"
 }
 ```
 
 | 필드 | 작성 |
 |---|---|
-| `third_party.url.type` | `GIT`만 허용 |
-| `third_party.url.value` | remote git URL |
-| `third_party.version` | 각 모듈이 정의하는 버전 |
-| `third_party.license_type` | 자사 모듈은 `RESTRICTED` (optional) |
-| `sbom_custom.supplier` | SBOM Required Field 참조 |
-| `sbom_custom.author` | SBOM Required Field 참조 |
-| `sbom_custom.prohibit_icts` | SBOM Required Field 참조 |
+| `name` | 패키지 이름 |
+| `third_party.url.type` | 출처는 `ARCHIVE`, `GIT`, `OTHER`. 예시는 `GIT` |
+| `third_party.url.value` | `http://`, `https://`, `git://`, `ftp://` URL |
+| `third_party.version` | 패키지당 하나. `GIT`이면 태그 또는 커밋 해시 |
+| `third_party.license_type` | optional. 자사 모듈은 `RESTRICTED` |
 
-`third_party` 블록은 하나다. 링크가 두 개이면 `identifier`를 반복하고, 각 링크의 버전은 그 `identifier.version`에 적는다. `primary_source`는 하나만 `true`로 둔다.
+`third_party` 블록은 하나다. 링크가 두 개이면 `url`은 출처 하나이고, `identifier`를 반복한다. 링크별 버전은 그 `identifier.version`에 적는다.
 
 ```
+name: "example-lib"
+
 third_party {
-  identifier {
-    type: "Git"
-    value: "ssh://sample.fosslight.com/review/platform/external/example-lib"
-    version: "1.2.0"
-    primary_source: true
-  }
-  identifier {
-    type: "Git"
-    value: "ssh://sample.fosslight.com/review/platform/external/example-lib-mirror"
-    version: "1.1.0"
+  url {
+    type: GIT
+    value: "https://sample.fosslight.com/review/platform/external/example-lib"
   }
   license_type: NOTICE
-}
-sbom_custom {
-  supplier: "Organization: Some Company (OPTIONAL EMAIL)"
-  author: "Person: Your Name (your.name@sample.fosslight.com)"
-  prohibit_icts: "Yes"
+  identifier {
+    type: "Git"
+    value: "https://sample.fosslight.com/review/platform/external/example-lib"
+    version: "v1.2.0"
+  }
+  identifier {
+    type: "Git"
+    value: "https://sample.fosslight.com/review/platform/external/example-lib-mirror"
+    version: "v1.1.0"
+  }
 }
 ```
 
