@@ -30,19 +30,21 @@ sbom_custom {
 | `sbom_custom.author` | SBOM Required Field 참조 |
 | `sbom_custom.prohibit_icts` | SBOM Required Field 참조 |
 
-`third_party` 블록은 하나다. URL이 여러 개이면 그 안에 `url`을 반복한다.
+`third_party` 블록은 하나다. 링크가 두 개이면 `identifier`를 반복하고, 각 링크의 버전은 그 `identifier.version`에 적는다. `primary_source`는 하나만 `true`로 둔다.
 
 ```
 third_party {
-  url {
-    type: GIT
+  identifier {
+    type: "Git"
     value: "ssh://sample.fosslight.com/review/platform/external/example-lib"
+    version: "1.2.0"
+    primary_source: true
   }
-  url {
-    type: GIT
+  identifier {
+    type: "Git"
     value: "ssh://sample.fosslight.com/review/platform/external/example-lib-mirror"
+    version: "1.1.0"
   }
-  version: "1.2.0"
   license_type: NOTICE
 }
 sbom_custom {
